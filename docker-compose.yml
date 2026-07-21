@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: pgtrgm-demo
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: demo
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./sql/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./sql/manual:/sql-manual
+      - pgtrgm-demo-data:/var/lib/postgresql
+    command: ["postgres", "-c", "shared_buffers=512MB", "-c", "maintenance_work_mem=512MB"]
+
+volumes:
+  pgtrgm-demo-data:

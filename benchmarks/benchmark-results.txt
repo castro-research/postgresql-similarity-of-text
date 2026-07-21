@@ -1,0 +1,455 @@
+PostgreSQL Similarity of Text - Benchmark Results
+Generated: 2026-07-21 23:26:57
+============================================================
+############################################################
+# demo: 1000 rows
+############################################################
+>>> seeding 1000 rows
+=== seeding 1000 rows into users and customer ===
+TRUNCATE TABLE
+TRUNCATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+INSERT 0 1000
+INSERT 0 1000
+DROP FUNCTION
+DROP FUNCTION
+DROP FUNCTION
+VACUUM
+VACUUM
+>>> fuzzy search smoke test
+=== seeding 3 known rows to search for ===
+INSERT 0 3
+=== "juão" -> should surface "Joao Silva" (word_similarity + unaccent) ===
+            full_name            | score 
+---------------------------------+-------
+ Joao Silva                      |  0.25
+ Gustavo Joao Lopes Lopes        |  0.25
+ Julia Julia Moreira Costa       |   0.4
+ Joao Ana Lima Mendes            |  0.25
+ Joao Igor Cavalcanti Cavalcanti |  0.25
+(5 rows)
+
+=== "damasgo" -> should surface "Damasco Souza" ===
+            full_name             | score 
+----------------------------------+-------
+ Damasco Souza                    | 0.625
+ Diego Daniel Rodrigues Rodrigues | 0.375
+ Diego Daniel Carvalho Rocha      | 0.375
+ Daniel Rodrigo Vieira Lopes      |  0.25
+ Daniel Kevin Lima Lima           |  0.25
+(5 rows)
+
+=== "Arlex" -> should surface "Alex Pereira" ===
+           full_name           |   score    
+-------------------------------+------------
+ Alex Pereira                  |      0.375
+ Lucas Carlos Santos Araujo    | 0.33333334
+ Gustavo Carlos Machado Araujo | 0.33333334
+ Ana Carlos Lopes Souza        | 0.16666667
+ Ana Carlos Lima Machado       | 0.16666667
+(5 rows)
+
+=== cleaning up test rows ===
+DELETE 3
+>>> report
+=== row counts ===
+ table_name | count 
+------------+-------
+ users      |  1000
+ customer   |  1000
+(2 rows)
+
+=== database size ===
+ database_size 
+---------------
+ 80 MB
+(1 row)
+
+=== per-table breakdown (total / data-only / indexes-only) ===
+ table_name | total_size | table_data_size | indexes_size 
+------------+------------+-----------------+--------------
+ customer   | 848 kB     | 72 kB           | 736 kB
+ users      | 1384 kB    | 168 kB          | 1176 kB
+(2 rows)
+
+=== per-index breakdown ===
+ table_name |          index_name           | index_size 
+------------+-------------------------------+------------
+ customer   | customer_pkey                 | 40 kB
+ customer   | idx_customer_full_name_trgm   | 672 kB
+ users      | idx_users_custom_id_tsv       | 160 kB
+ users      | idx_users_custom_id_type_tsv  | 88 kB
+ users      | idx_users_full_name_trgm      | 680 kB
+ users      | idx_users_short_custom_id_tsv | 112 kB
+ users      | users_pkey                    | 40 kB
+(7 rows)
+
+############################################################
+# demo: 10000 rows
+############################################################
+>>> seeding 10000 rows
+=== seeding 10000 rows into users and customer ===
+TRUNCATE TABLE
+TRUNCATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+INSERT 0 10000
+INSERT 0 10000
+DROP FUNCTION
+DROP FUNCTION
+DROP FUNCTION
+VACUUM
+VACUUM
+>>> fuzzy search smoke test
+=== seeding 3 known rows to search for ===
+INSERT 0 3
+=== "juão" -> should surface "Joao Silva" (word_similarity + unaccent) ===
+        full_name         | score 
+--------------------------+-------
+ Julia Joao Vieira Vieira |   0.4
+ Joao Silva               |  0.25
+ Julia Joao Ramos Dias    |   0.4
+ Joao Julia Lopes Silva   |   0.6
+ Joao Julia Gomes Souza   |   0.6
+(5 rows)
+
+=== "damasgo" -> should surface "Damasco Souza" ===
+          full_name          | score 
+-----------------------------+-------
+ Damasco Souza               | 0.625
+ Daniel Diego Pinto Lopes    |  0.25
+ Diego Daniel Barros Batista | 0.375
+ Daniel Diego Ramos Araujo   |  0.25
+ Thiago Daniel Lima Silva    | 0.375
+(5 rows)
+
+=== "Arlex" -> should surface "Alex Pereira" ===
+          full_name          |   score    
+-----------------------------+------------
+ Alex Pereira                |      0.375
+ Carlos Carlos Araujo Ramos  | 0.33333334
+ Pedro Carlos Lima Araujo    | 0.33333334
+ Carlos Pedro Araujo Pereira | 0.33333334
+ Carlos Lucas Souza Araujo   | 0.33333334
+(5 rows)
+
+=== cleaning up test rows ===
+DELETE 4
+>>> report
+=== row counts ===
+ table_name | count 
+------------+-------
+ users      |  9999
+ customer   | 10000
+(2 rows)
+
+=== database size ===
+ database_size 
+---------------
+ 93 MB
+(1 row)
+
+=== per-table breakdown (total / data-only / indexes-only) ===
+ table_name | total_size | table_data_size | indexes_size 
+------------+------------+-----------------+--------------
+ customer   | 5536 kB    | 680 kB          | 4816 kB
+ users      | 9576 kB    | 1664 kB         | 7872 kB
+(2 rows)
+
+=== per-index breakdown ===
+ table_name |          index_name           | index_size 
+------------+-------------------------------+------------
+ customer   | customer_pkey                 | 240 kB
+ customer   | idx_customer_full_name_trgm   | 4552 kB
+ users      | idx_users_custom_id_tsv       | 1344 kB
+ users      | idx_users_custom_id_type_tsv  | 752 kB
+ users      | idx_users_full_name_trgm      | 4608 kB
+ users      | idx_users_short_custom_id_tsv | 832 kB
+ users      | users_pkey                    | 240 kB
+(7 rows)
+
+############################################################
+# demo: 100000 rows
+############################################################
+>>> seeding 100000 rows
+=== seeding 100000 rows into users and customer ===
+TRUNCATE TABLE
+TRUNCATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+INSERT 0 100000
+INSERT 0 100000
+DROP FUNCTION
+DROP FUNCTION
+DROP FUNCTION
+VACUUM
+VACUUM
+>>> fuzzy search smoke test
+=== seeding 3 known rows to search for ===
+INSERT 0 3
+=== "juão" -> should surface "Joao Silva" (word_similarity + unaccent) ===
+         full_name          | score 
+----------------------------+-------
+ Julia Joao Alves Alves     |   0.4
+ Joao Julia Pereira Pereira |   0.6
+ Joao Silva                 |  0.25
+ Joao Julia Souza Silva     |   0.6
+ Joao Julia Silva Lima      |   0.6
+(5 rows)
+
+=== "damasgo" -> should surface "Damasco Souza" ===
+          full_name           | score 
+------------------------------+-------
+ Damasco Souza                | 0.625
+ Daniel Diego Campos Campos   |  0.25
+ Diego Daniel Barbosa Barbosa | 0.375
+ Daniel Rodrigo Alves Alves   |  0.25
+ Daniel Thiago Vieira Vieira  |  0.25
+(5 rows)
+
+=== "Arlex" -> should surface "Alex Pereira" ===
+         full_name          |   score    
+----------------------------+------------
+ Alex Pereira               |      0.375
+ Carlos Joao Araujo Araujo  | 0.33333334
+ Carlos Carlos Araujo Costa | 0.33333334
+ Joao Carlos Araujo Araujo  | 0.33333334
+ Carlos Diego Araujo Araujo | 0.33333334
+(5 rows)
+
+=== cleaning up test rows ===
+DELETE 3
+>>> report
+=== row counts ===
+ table_name | count  
+------------+--------
+ customer   | 100000
+ users      | 100000
+(2 rows)
+
+=== database size ===
+ database_size 
+---------------
+ 148 MB
+(1 row)
+
+=== per-table breakdown (total / data-only / indexes-only) ===
+ table_name | total_size | table_data_size | indexes_size 
+------------+------------+-----------------+--------------
+ customer   | 19 MB      | 6744 kB         | 12 MB
+ users      | 51 MB      | 16 MB           | 34 MB
+(2 rows)
+
+=== per-index breakdown ===
+ table_name |          index_name           | index_size 
+------------+-------------------------------+------------
+ customer   | customer_pkey                 | 2208 kB
+ customer   | idx_customer_full_name_trgm   | 10 MB
+ users      | idx_users_custom_id_tsv       | 10144 kB
+ users      | idx_users_custom_id_type_tsv  | 7056 kB
+ users      | idx_users_full_name_trgm      | 10 MB
+ users      | idx_users_short_custom_id_tsv | 5272 kB
+ users      | users_pkey                    | 2208 kB
+(7 rows)
+
+
+############################################################
+# GiST vs GIN benchmark (at 100000 rows)
+############################################################
+Timing is on.
+SET
+Time: 0.109 ms
+--- creating users_gist / customer_gist (structure only, no indexes yet) ---
+DROP TABLE
+Time: 4.804 ms
+CREATE TABLE
+Time: 1.814 ms
+DROP TABLE
+Time: 2.117 ms
+CREATE TABLE
+Time: 0.902 ms
+--- copying rows into users_gist ---
+INSERT 0 100000
+Time: 200.124 ms
+--- copying rows into customer_gist ---
+INSERT 0 100000
+Time: 23.239 ms
+ALTER TABLE
+Time: 11.404 ms
+ALTER TABLE
+Time: 21.169 ms
+=== GiST index build times (compare each with the matching GIN one from 01-schema.sql) ===
+CREATE INDEX
+Time: 879.082 ms
+CREATE INDEX
+Time: 908.370 ms
+CREATE INDEX
+Time: 873.617 ms
+CREATE INDEX
+Time: 600.978 ms
+CREATE INDEX
+Time: 586.340 ms
+VACUUM
+Time: 117.630 ms
+VACUUM
+Time: 45.064 ms
+=== index sizes: GIN vs GiST, side by side ===
+  table_name   |             index_name             | index_type | index_size 
+---------------+------------------------------------+------------+------------
+ customer      | customer_pkey                      | btree      | 2208 kB
+ customer      | idx_customer_full_name_trgm        | gin        | 10 MB
+ customer_gist | customer_gist_pkey                 | btree      | 2208 kB
+ customer_gist | idx_customer_gist_full_name_trgm   | gist       | 15 MB
+ users         | idx_users_custom_id_tsv            | gin        | 10144 kB
+ users         | idx_users_custom_id_type_tsv       | gin        | 7056 kB
+ users         | idx_users_full_name_trgm           | gin        | 10 MB
+ users         | idx_users_short_custom_id_tsv      | gin        | 5272 kB
+ users         | users_pkey                         | btree      | 2208 kB
+ users_gist    | idx_users_gist_custom_id_tsv       | gist       | 3344 kB
+ users_gist    | idx_users_gist_custom_id_type_tsv  | gist       | 3368 kB
+ users_gist    | idx_users_gist_full_name_trgm      | gist       | 15 MB
+ users_gist    | idx_users_gist_short_custom_id_tsv | gist       | 3312 kB
+ users_gist    | users_gist_pkey                    | btree      | 2208 kB
+(14 rows)
+
+Time: 0.684 ms
+=== trigram similarity search: GIN (users) ===
+                                                                   QUERY PLAN                                                                   
+------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=457.61..457.62 rows=1 width=8) (actual time=25.795..25.796 rows=1.00 loops=1)
+   Buffers: shared hit=2121
+   ->  Bitmap Heap Scan on users  (cost=419.54..457.58 rows=10 width=0) (actual time=6.620..25.762 rows=978.00 loops=1)
+         Recheck Cond: (full_name % 'Carlos Eduardo Silva Santos'::text)
+         Rows Removed by Index Recheck: 5545
+         Heap Blocks: exact=1998
+         Buffers: shared hit=2121
+         ->  Bitmap Index Scan on idx_users_full_name_trgm  (cost=0.00..419.54 rows=10 width=0) (actual time=6.455..6.455 rows=6523.00 loops=1)
+               Index Cond: (full_name % 'Carlos Eduardo Silva Santos'::text)
+               Index Searches: 1
+               Buffers: shared hit=123
+ Planning:
+   Buffers: shared hit=18
+ Planning Time: 0.377 ms
+ Execution Time: 25.818 ms
+(15 rows)
+
+Time: 26.357 ms
+=== trigram similarity search: GiST (users_gist) ===
+                                                                       QUERY PLAN                                                                       
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=2343.12..2343.13 rows=1 width=8) (actual time=21.492..21.493 rows=1.00 loops=1)
+   Buffers: shared hit=2712
+   ->  Bitmap Heap Scan on users_gist  (cost=171.94..2338.07 rows=2020 width=0) (actual time=21.078..21.468 rows=978.00 loops=1)
+         Recheck Cond: (full_name % 'Carlos Eduardo Silva Santos'::text)
+         Heap Blocks: exact=799
+         Buffers: shared hit=2712
+         ->  Bitmap Index Scan on idx_users_gist_full_name_trgm  (cost=0.00..171.43 rows=2020 width=0) (actual time=21.016..21.016 rows=978.00 loops=1)
+               Index Cond: (full_name % 'Carlos Eduardo Silva Santos'::text)
+               Index Searches: 1
+               Buffers: shared hit=1913
+ Planning:
+   Buffers: shared hit=11
+ Planning Time: 0.355 ms
+ Execution Time: 21.504 ms
+(14 rows)
+
+Time: 22.012 ms
+=== substring / ILIKE, trigram-assisted: GIN ===
+                                                                   QUERY PLAN                                                                    
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=2237.30..2237.31 rows=1 width=8) (actual time=3.248..3.249 rows=1.00 loops=1)
+   Buffers: shared hit=1929
+   ->  Bitmap Heap Scan on users  (cost=81.53..2224.67 rows=5051 width=0) (actual time=0.507..3.127 rows=5043.00 loops=1)
+         Recheck Cond: (full_name ~~* '%duard%'::text)
+         Heap Blocks: exact=1915
+         Buffers: shared hit=1929
+         ->  Bitmap Index Scan on idx_users_full_name_trgm  (cost=0.00..80.27 rows=5051 width=0) (actual time=0.392..0.392 rows=5043.00 loops=1)
+               Index Cond: (full_name ~~* '%duard%'::text)
+               Index Searches: 1
+               Buffers: shared hit=14
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.103 ms
+ Execution Time: 3.258 ms
+(14 rows)
+
+Time: 3.510 ms
+=== substring / ILIKE, trigram-assisted: GiST ===
+                                                                      QUERY PLAN                                                                       
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=2983.10..2983.11 rows=1 width=8) (actual time=8.054..8.054 rows=1.00 loops=1)
+   Buffers: shared hit=3504
+   ->  Bitmap Heap Scan on users_gist  (cost=766.74..2960.37 rows=9091 width=0) (actual time=5.302..7.921 rows=5043.00 loops=1)
+         Recheck Cond: (full_name ~~* '%duard%'::text)
+         Heap Blocks: exact=1915
+         Buffers: shared hit=3504
+         ->  Bitmap Index Scan on idx_users_gist_full_name_trgm  (cost=0.00..764.46 rows=9091 width=0) (actual time=5.176..5.176 rows=5043.00 loops=1)
+               Index Cond: (full_name ~~* '%duard%'::text)
+               Index Searches: 1
+               Buffers: shared hit=1589
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.070 ms
+ Execution Time: 8.062 ms
+(14 rows)
+
+Time: 8.235 ms
+=== full-text tsvector match on custom_id_type (id-like column): GIN ===
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=33.06..33.07 rows=1 width=8) (actual time=0.021..0.022 rows=1.00 loops=1)
+   Buffers: shared hit=6
+   ->  Bitmap Heap Scan on users  (cost=21.35..33.05 rows=3 width=0) (actual time=0.021..0.021 rows=1.00 loops=1)
+         Recheck Cond: (custom_id_type_tsv @@ '''abcd'''::tsquery)
+         Heap Blocks: exact=1
+         Buffers: shared hit=6
+         ->  Bitmap Index Scan on idx_users_custom_id_type_tsv  (cost=0.00..21.35 rows=3 width=0) (actual time=0.019..0.019 rows=1.00 loops=1)
+               Index Cond: (custom_id_type_tsv @@ '''abcd'''::tsquery)
+               Index Searches: 1
+               Buffers: shared hit=5
+ Planning:
+   Buffers: shared hit=12
+ Planning Time: 0.095 ms
+ Execution Time: 0.028 ms
+(14 rows)
+
+Time: 0.253 ms
+=== full-text tsvector match on custom_id_type (id-like column): GiST ===
+                                                                    QUERY PLAN                                                                     
+---------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=16.01..16.02 rows=1 width=8) (actual time=0.268..0.268 rows=1.00 loops=1)
+   Buffers: shared hit=76
+   ->  Bitmap Heap Scan on users_gist  (cost=4.30..16.00 rows=3 width=0) (actual time=0.267..0.267 rows=1.00 loops=1)
+         Recheck Cond: (custom_id_type_tsv @@ '''abcd'''::tsquery)
+         Heap Blocks: exact=1
+         Buffers: shared hit=76
+         ->  Bitmap Index Scan on idx_users_gist_custom_id_type_tsv  (cost=0.00..4.30 rows=3 width=0) (actual time=0.266..0.266 rows=1.00 loops=1)
+               Index Cond: (custom_id_type_tsv @@ '''abcd'''::tsquery)
+               Index Searches: 1
+               Buffers: shared hit=75
+ Planning:
+   Buffers: shared hit=9
+ Planning Time: 0.042 ms
+ Execution Time: 0.271 ms
+(14 rows)
+
+Time: 0.374 ms
+=== write cost: UPDATE ~100k rows, GIN indexes (users) ===
+BEGIN
+Time: 0.046 ms
+UPDATE 10000
+Time: 90.655 ms
+ROLLBACK
+Time: 0.083 ms
+=== write cost: UPDATE ~100k rows, GiST indexes (users_gist) ===
+BEGIN
+Time: 0.051 ms
+UPDATE 10000
+Time: 430.213 ms
+ROLLBACK
+Time: 0.060 ms
+Timing is off.

@@ -1,0 +1,4 @@
+.idea
+out/
+*.html
+.DS_Store
